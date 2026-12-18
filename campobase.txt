@@ -1,0 +1,5 @@
+
+tareas:
+Crear session, el scroll baja y el filtro que no  lo sigue.
+Quedamos en diagnostico, qu eno muestr ela ruta sin antes de rellenar el perfil
+

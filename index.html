@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampoBase te ayuda a crear sesiones de entrenamiento de fútbol según tu nivel, tiempo y espacio. Elige espacio, minutos y prioridad: la app arma calentamiento, bloques y cierre, y guarda tu progreso local.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="CampoBase: Entrenamiento de fútbol estructurado">
+  <meta property="og:description" content="Elige espacio, minutos y prioridad: CampoBase arma una sesión completa con calentamiento, bloques principales y cierre, con fotos y pasos claros.">
+
+  <title>CampoBase: Entrenamiento de fútbol estructurado</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CampoBase",
+    "inLanguage": "es",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Web",
+    "description": "Aplicación web para planificar y registrar entrenamientos de fútbol estructurados según nivel, tiempo y espacio disponible.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#diagnostico" class="brand" aria-label="CampoBase, Entrenamiento con intención, ir al diagnóstico inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CampoBase</strong>
+          <small>Entrenamiento con intención</small>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <div class="level-switcher" role="group" aria-label="Adaptar lenguaje y exigencia al nivel">
+          <button type="button" class="level-btn" data-level-toggle="principiante" aria-pressed="true">
+            Principiante
+          </button>
+          <button type="button" class="level-btn" data-level-toggle="conocedor" aria-pressed="false">
+            Conocedor
+          </button>
+        </div>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sonidos de la interfaz activados. Pulsa para desactivarlos" title="Desactivar sonidos">
+          <svg class="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="container nav-scroll">
+        <a href="#rutina" class="nav-link" data-route="rutina">Crear sesión</a>
+        <a href="#diagnostico" class="nav-link" data-route="diagnostico">Diagnóstico</a>
+        <a href="#habilidades-principales" class="nav-link" data-route="habilidades-principales">Principales</a>
+        <a href="#habilidades-secundarias" class="nav-link" data-route="habilidades-secundarias">Secundarias</a>
+        <a href="#complementos" class="nav-link" data-route="complementos">Complementos</a>
+        <a href="#estructura-sesion" class="nav-link" data-route="estructura-sesion">Sesión y progreso</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- View 0: Tool-First Landing + Split-Screen Routine Builder -->
+    <section id="view-rutina" class="view-section" data-view="rutina" aria-labelledby="title-rutina">
+      <header class="tool-hero">
+        <div class="tool-hero-copy">
+          <h1 id="title-rutina">Crea tu sesión de fútbol en línea</h1>
+          <p class="tool-hero-sub">
+            Elige espacio, minutos y prioridad: la app arma una sesión con calentamiento, bloques principales y cierre. Puedes cambiar cualquier bloque en segundos, sin registro ni descargas.
+          </p>
+        </div>
+        <div class="tool-hero-meta">
+          <span class="lime-pill" id="routine-live-count" aria-live="polite">0 bloques</span>
+          <a href="#diagnostico" class="btn btn-secondary btn-sm">Diagnóstico completo</a>
+        </div>
+      </header>
+
+      <div class="builder-layout">
+        <form id="session-setup" class="panel builder-setup" aria-labelledby="setup-title" novalidate>
+          <h2 id="setup-title">1. Define la sesión</h2>
+
+          <fieldset class="builder-field">
+            <legend>Espacio</legend>
+            <div class="chip-grid" role="group" aria-label="Espacio disponible">
+              <button type="button" class="goal-chip" data-build-space="casa" aria-pressed="false">Casa</button>
+              <button type="button" class="goal-chip is-active" data-build-space="cancha" aria-pressed="true">Cancha / parque</button>
+            </div>
+            <p class="muted-text builder-hint">Casa = pared o 3x3 m. Cancha = cancha, parque o patio amplio.</p>
+          </fieldset>
+
+          <fieldset class="builder-field">
+            <legend>Minutos</legend>
+            <div class="chip-grid" role="group" aria-label="Duración de la sesión">
+              <button type="button" class="goal-chip" data-build-minutes="25" aria-pressed="false">25</button>
+              <button type="button" class="goal-chip is-active" data-build-minutes="45" aria-pressed="true">45</button>
+              <button type="button" class="goal-chip" data-build-minutes="65" aria-pressed="false">65</button>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="build-priority" class="field-label">Prioridad de hoy</label>
+            <select id="build-priority" class="select-input">
+              <option value="control">Control y pase</option>
+              <option value="conduccion">Conducción y regate</option>
+              <option value="velocidad">Velocidad y agilidad</option>
+              <option value="fuerza">Fuerza y core</option>
+              <option value="definicion">Definición y remate</option>
+            </select>
+            <p class="muted-text builder-hint" id="priority-hint" hidden></p>
+          </div>
+
+          <button type="button" id="auto-build-btn" class="btn btn-primary btn-block">Generar sesión</button>
+          <p class="muted-text builder-note">La app reparte el tiempo: calentamiento, bloques principales y cierre. Después puedes cambiar lo que quieras.</p>
+        </form>
+
+        <article class="panel session-sheet" aria-labelledby="sheet-title">
+          <header class="session-sheet-head">
+            <div>
+              <h2 id="sheet-title">2. Tu sesión</h2>
+              <p class="muted-text" id="session-summary">0 bloques · 0 min</p>
+            </div>
+            <span class="session-total" id="session-total" aria-live="polite">0 / 45 min</span>
+          </header>
+
+          <div class="session-track" id="session-track" role="progressbar" aria-label="Tiempo de sesión usado" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0">
+            <div class="session-fill" id="session-fill"></div>
+          </div>
+
+          <p class="session-warning" id="session-warning" role="status" hidden></p>
+
+          <ol id="session-blocks" class="session-blocks"></ol>
+
+          <div class="session-actions">
+            <button type="button" id="save-session-btn" class="btn btn-primary">Guardar sesión</button>
+            <button type="button" id="copy-session-btn" class="btn btn-secondary">Copiar sesión</button>
+            <button type="button" id="clear-session-btn" class="btn btn-ghost">Vaciar</button>
+          </div>
+        </article>
+      </div>
+
+      <section class="landing-block picker-section" aria-labelledby="picker-title">
+        <div class="landing-block-head">
+          <h2 id="picker-title">3. Añade o cambia ejercicios</h2>
+          <p class="muted-text">Cada tarjeta es un bloque completo. Si te pasas de tiempo, quita uno: no hace falta hacer los 29.</p>
+        </div>
+
+        <div class="chip-grid picker-filters" id="picker-filters" role="group" aria-label="Filtrar ejercicios por categoría">
+          <button type="button" class="goal-chip is-active" data-picker-cat="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="goal-chip" data-picker-cat="control" aria-pressed="false">Control y pase</button>
+          <button type="button" class="goal-chip" data-picker-cat="conduccion" aria-pressed="false">Conducción</button>
+          <button type="button" class="goal-chip" data-picker-cat="velocidad" aria-pressed="false">Velocidad</button>
+          <button type="button" class="goal-chip" data-picker-cat="fuerza" aria-pressed="false">Fuerza</button>
+          <button type="button" class="goal-chip" data-picker-cat="definicion" aria-pressed="false">Definición</button>
+          <button type="button" class="goal-chip" data-picker-cat="calentamiento" aria-pressed="false">Calentamiento</button>
+          <button type="button" class="goal-chip" data-picker-cat="mentalidad" aria-pressed="false">Mentalidad</button>
+        </div>
+
+        <div id="exercise-picker" class="picker-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- How-to: 3-Step Guide -->
+      <section class="landing-block how-to-section" aria-labelledby="howto-title">
+        <div class="landing-block-head">
+          <h2 id="howto-title">Cómo armar tu sesión en 3 pasos</h2>
+          <p class="muted-text">Un flujo directo para pasar de la pantalla al campo en menos de un minuto.</p>
+        </div>
+        <ol class="steps-three-grid">
+          <li class="step-card">
+            <span class="step-badge">1</span>
+            <h3>Define espacio, tiempo y prioridad</h3>
+            <p class="muted-text">Elige dónde entrenas, cuántos minutos tienes y qué quieres mejorar hoy. La app reparte el tiempo por ti.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-badge">2</span>
+            <h3>Ajusta los bloques</h3>
+            <p class="muted-text">Quita, añade o cambia ejercicios del catálogo. El contador te avisa si te pasas del tiempo disponible.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-badge">3</span>
+            <h3>Guarda y entrena</h3>
+            <p class="muted-text">Pulsa Guardar sesión para registrarla en tu historial local. Repite los mismos bloques para medir progreso real.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Features Grid -->
+      <section class="landing-block features-section" aria-labelledby="features-title">
+        <div class="landing-block-head">
+          <h2 id="features-title">Entrena con estructura, sin rodeos</h2>
+          <p class="muted-text">Pensado para jugadores autodidactas, amateurs y quienes buscan ritmo competitivo.</p>
+        </div>
+        <div class="features-four-grid">
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <h3>Directo en tu navegador</h3>
+            <p class="muted-text">Funciona en móvil o PC al instante, sin instalar aplicaciones ni crear cuentas.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <h3>Adaptado a tu tiempo</h3>
+            <p class="muted-text">Desde bloques cortos de 20 minutos en casa hasta sesiones completas en cancha.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3>Progreso 100% local</h3>
+            <p class="muted-text">Tus rutinas, ejercicios completados e historial se guardan solo en tu dispositivo.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <h3>Criterio técnico real</h3>
+            <p class="muted-text">Cada ejercicio incluye series, repeticiones y foco táctico según tu nivel.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="landing-block faq-section" aria-labelledby="faq-title">
+        <div class="landing-block-head">
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Necesito cancha o equipamiento especial para empezar?</summary>
+            <p>No. Con un balón y una pared o dos marcas ya puedes entrenar. En el paso 1 elige <strong>Casa</strong> y la app solo te propone bloques que caben en un espacio reducido; si eliges <strong>Cancha</strong>, añade ejercicios que necesitan más metros.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué cambia entre el modo Principiante y Conocedor?</summary>
+            <p>Principiante prioriza gestos limpios y explicaciones sin tecnicismos. Conocedor añade escaneo previo, control orientado bajo presión de tiempo, perfiles corporales y secuencias a ritmo de partido.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Tengo que hacer todos los ejercicios del catálogo?</summary>
+            <p>No. Cada tarjeta es un bloque completo y la sesión se arma con calentamiento, bloques principales y cierre. El catálogo es un menú: repite los bloques que elijas durante varias semanas para medir progreso real.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo combino esta rutina con un plan semanal?</summary>
+            <p>Usa la pestaña <a href="#diagnostico">Diagnóstico</a> para generar un reparto semanal personalizado según tus días disponibles y copiar el resumen al portapapeles.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- View 1: Diagnóstico y Selector de Capacidad -->
+    <section id="view-diagnostico" class="view-section" data-view="diagnostico" aria-labelledby="title-diagnostico">
+      <header class="view-opener pitch-opener">
+        <div class="opener-copy">
+          <h1 id="title-diagnostico">Diseña tu entrenamiento futbolístico</h1>
+          <p class="lead">
+            Elige tu nivel, el espacio donde entrenas y tu prioridad técnica. Obtendrás una ruta semanal concreta lista para llevar al campo.
+          </p>
+          <div class="opener-actions">
+            <a href="#diagnostic-form" class="btn btn-primary">Configurar mi ruta</a>
+            <a href="#habilidades-principales" class="btn btn-secondary">Explorar ejercicios</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="assets/hero-entrenamiento.svg"
+            alt="Esquema táctico de campo de fútbol con ruta de pase, control orientado y conos de referencia"
+            width="640"
+            height="360"
+            decoding="async"
+          >
+        </figure>
+      </header>
+
+      <div class="diagnostico-grid">
+        <form id="diagnostic-form" class="panel form-panel" novalidate>
+          <h2>Tu perfil y contexto</h2>
+
+          <fieldset class="field-group">
+            <legend>Nivel actual</legend>
+            <div class="radio-cards two-col">
+              <label class="choice-card">
+                <input type="radio" name="nivel" value="principiante" checked>
+                <span class="choice-title">Principiante</span>
+                <span class="choice-desc">Desde cero o retomando. Fundamentos claros sin tecnicismos.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="nivel" value="conocedor">
+                <span class="choice-title">Conocedor</span>
+                <span class="choice-desc">Ya juego. Ajustes finos, detalles técnicos y lectura táctica.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Objetivo</legend>
+            <div class="radio-cards three-col">
+              <label class="choice-card">
+                <input type="radio" name="contexto" value="hobby" checked>
+                <span class="choice-title">Hobby</span>
+                <span class="choice-desc">Disfrutar y sentirte más seguro jugando.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="contexto" value="proyecto">
+                <span class="choice-title">Proyecto personal</span>
+                <span class="choice-desc">Progreso medible semana a semana.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="contexto" value="competitivo">
+                <span class="choice-title">Competitivo</span>
+                <span class="choice-desc">Rendimiento de partido y exigencia alta.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="inline-fields">
+            <div class="field-group">
+              <label for="dias-semana" class="field-label">Días por semana</label>
+              <select id="dias-semana" name="dias" class="select-input">
+                <option value="2">1 a 2 días por semana</option>
+                <option value="3" selected>3 a 4 días por semana</option>
+                <option value="5">5 o más días por semana</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="minutos-sesion" class="field-label">Minutos por sesión</label>
+              <select id="minutos-sesion" name="minutos" class="select-input">
+                <option value="25">20 a 30 min (corta)</option>
+                <option value="45" selected>45 min (estándar)</option>
+                <option value="65">60+ min (completa)</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Espacio disponible</legend>
+            <div class="radio-cards three-col">
+              <label class="choice-card">
+                <input type="radio" name="espacio" value="cancha" checked>
+                <span class="choice-title">Cancha</span>
+                <span class="choice-desc">Arcos, líneas y distancias reales.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="espacio" value="parque">
+                <span class="choice-title">Parque</span>
+                <span class="choice-desc">Césped o tierra con conos.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="espacio" value="casa">
+                <span class="choice-title">Casa / reducido</span>
+                <span class="choice-desc">Pared, patio o 3x3 metros.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="capacidad-prioritaria" class="field-label">Capacidad prioritaria a trabajar</label>
+            <select id="capacidad-prioritaria" name="prioridad" class="select-input">
+              <optgroup label="1. Habilidades principales (núcleo técnico)">
+                <option value="1.1">1.1 Control y primer toque</option>
+                <option value="1.2">1.2 Pase y golpeo</option>
+                <option value="1.3">1.3 Conducción y regate</option>
+                <option value="1.4">1.4 Ambos perfiles (pierna inhábil)</option>
+              </optgroup>
+              <optgroup label="2. Habilidades secundarias (físico y lectura)">
+                <option value="2.1">2.1 Velocidad y explosividad</option>
+                <option value="2.2">2.2 Resistencia y fuerza aplicada</option>
+                <option value="2.3">2.3 Juego sin balón y defensa</option>
+                <option value="2.4">2.4 Visión de juego y toma de decisiones</option>
+              </optgroup>
+              <optgroup label="3. Soporte y complementos">
+                <option value="3.1">3.1 Calentamiento, movilidad y recuperación</option>
+                <option value="3.2">3.2 Mentalidad y autoevaluación</option>
+                <option value="3.3">3.3 Hábitos y nutrición básica</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Guardar ruta personalizada</button>
+          </div>
+        </form>
+
+        <!-- Plan Output -->
+        <article id="plan-output" class="panel clipboard-sheet" aria-live="polite">
+          <div class="plan-header">
+            <div>
+              <h2 id="plan-title">Plan personalizado</h2>
+            </div>
+            <button type="button" id="copy-plan-btn" class="btn btn-secondary btn-sm">
+              Copiar resumen
+            </button>
+          </div>
+          <div id="plan-body" class="plan-body">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- View 2: 1. Habilidades Principales -->
+    <section id="view-habilidades-principales" class="view-section" data-view="habilidades-principales" hidden aria-labelledby="title-principales">
+      <div class="section-header">
+        <div>
+          <h1 id="title-principales">1. Habilidades principales</h1>
+          <p class="section-desc">Núcleo técnico con balón. Marca cada ejercicio al completarlo para registrar tu avance.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar ejercicios por espacio disponible">
+          <button type="button" class="chip-btn is-active" data-space-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip-btn" data-space-filter="cancha" aria-pressed="false">Cancha</button>
+          <button type="button" class="chip-btn" data-space-filter="parque" aria-pressed="false">Parque</button>
+          <button type="button" class="chip-btn" data-space-filter="casa" aria-pressed="false">Casa</button>
+        </div>
+      </div>
+      <div id="skills-principales-list" class="bento-grid"></div>
+    </section>
+
+    <!-- View 3: 2. Habilidades Secundarias -->
+    <section id="view-habilidades-secundarias" class="view-section" data-view="habilidades-secundarias" hidden aria-labelledby="title-secundarias">
+      <div class="section-header">
+        <div>
+          <h1 id="title-secundarias">2. Habilidades secundarias</h1>
+          <p class="section-desc">Físico aplicado y lectura de juego: velocidad, aguante hasta el minuto 90, juego sin balón y toma de decisiones.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar ejercicios por espacio disponible">
+          <button type="button" class="chip-btn is-active" data-space-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip-btn" data-space-filter="cancha" aria-pressed="false">Cancha</button>
+          <button type="button" class="chip-btn" data-space-filter="parque" aria-pressed="false">Parque</button>
+          <button type="button" class="chip-btn" data-space-filter="casa" aria-pressed="false">Casa</button>
+        </div>
+      </div>
+      <div id="skills-secundarias-list" class="bento-grid"></div>
+    </section>
+
+    <!-- View 4: 3. Habilidades Terciarias y Complementarias -->
+    <section id="view-complementos" class="view-section" data-view="complementos" hidden aria-labelledby="title-complementos">
+      <div class="section-header">
+        <div>
+          <h1 id="title-complementos">3. Habilidades terciarias y complementarias</h1>
+          <p class="section-desc">Preparación preventiva obligatoria y módulos opcionales de mentalidad, hábitos y nutrición básica.</p>
+        </div>
+      </div>
+      <div id="skills-complementos-list" class="bento-grid bento-grid-compact"></div>
+    </section>
+
+    <!-- View 5: Estructura de Sesión, Simulación y Progreso -->
+    <section id="view-estructura-sesion" class="view-section" data-view="estructura-sesion" hidden aria-labelledby="title-sesion">
+      <div class="section-header">
+        <div>
+          <h1 id="title-sesion">Estructura de sesión y simulación</h1>
+          <p class="section-desc">Entrena en el mismo orden que exige el partido y registra qué ajustar en tu próxima salida al campo.</p>
+        </div>
+      </div>
+
+      <ol class="session-blueprint-grid" aria-label="Fases de una sesión de entrenamiento">
+        <li class="panel blueprint-step">
+          <span class="step-num">Paso 1</span>
+          <h2>Calentamiento activo</h2>
+          <p>8 a 10 min. Movilidad de tobillo y cadera, activación suave y toques cortos para subir pulsaciones sin fatiga.</p>
+        </li>
+        <li class="panel blueprint-step">
+          <span class="step-num">Paso 2</span>
+          <h2>Bloque principal con intención</h2>
+          <p>20 a 30 min. Trabaja máximo 1 o 2 capacidades. Prioriza la calidad del gesto y descansa lo justo para sostener precisión.</p>
+        </li>
+        <li class="panel blueprint-step">
+          <span class="step-num">Paso 3</span>
+          <h2>Simulación de partido</h2>
+          <p>10 a 15 min. Añade fatiga, límite de tiempo (como decidir en menos de 2 segundos) o presión tras el control.</p>
+        </li>
+        <li class="panel blueprint-step">
+          <span class="step-num">Paso 4</span>
+          <h2>Vuelta a la calma y evaluación</h2>
+          <p>5 min. Estiramientos suaves, hidratación y registro honesto de qué funcionó y qué corregir la próxima vez.</p>
+        </li>
+      </ol>
+
+      <div class="diagnostico-grid mt-lg">
+        <form id="session-log-form" class="panel form-panel" novalidate>
+          <h2>Registrar sesión completada</h2>
+          <div class="field-group">
+            <label for="log-focus" class="field-label">¿Qué trabajaste hoy?</label>
+            <input type="text" id="log-focus" class="text-input" placeholder="Control orientado y pierna inhábil (35 min)" aria-describedby="log-focus-error" required>
+            <p id="log-focus-error" class="field-error" role="alert" hidden>Escribe qué trabajaste en la sesión antes de guardarla.</p>
+          </div>
+          <div class="inline-fields">
+            <div class="field-group">
+              <label for="log-intensity" class="field-label">Intensidad percibida (1 a 5)</label>
+              <select id="log-intensity" class="select-input">
+                <option value="5">5 - Ritmo de partido</option>
+                <option value="4" selected>4 - Exigente</option>
+                <option value="3">3 - Moderada o técnica</option>
+                <option value="2">2 - Suave o recuperación</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="log-note" class="field-label">Ajuste para la próxima (opcional)</label>
+              <input type="text" id="log-note" class="text-input" placeholder="Levantar la vista antes de recibir">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar sesión</button>
+        </form>
+
+        <article class="panel">
+          <div class="plan-header">
+            <div>
+              <h2>Historial y progreso</h2>
+              <p class="muted-text" id="progress-breakdown-text">Cargando resumen de avance...</p>
+            </div>
+            <button type="button" id="reset-progress-btn" class="btn btn-ghost btn-sm">Reiniciar progreso</button>
+          </div>
+          <ul id="session-history-list" class="history-list"></ul>
+        </article>
+      </div>
+
+      <!-- Contextual Gear / Resources (Clean, Non-intrusive) -->
+      <aside class="panel gear-section mt-lg" aria-labelledby="gear-title">
+        <div class="gear-header">
+          <h2 id="gear-title">Equipamiento sugerido para entrenar (opcional)</h2>
+          <p class="muted-text">No necesitas comprar material para empezar; estos básicos amplían las variantes en parque o cancha.</p>
+        </div>
+        <div id="gear-grid" class="gear-grid"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>CampoBase</strong>
+        <p class="muted-text">Entrenamiento futbolístico estructurado, rápido y con intención. Tus datos se guardan localmente en tu navegador.</p>
+      </div>
+      <nav class="footer-col" aria-label="Herramientas de CampoBase">
+        <h3>Herramientas</h3>
+        <ul>
+          <li><a href="#rutina">Crear sesión</a></li>
+          <li><a href="#diagnostico">Diagnóstico personalizado</a></li>
+          <li><a href="#estructura-sesion">Sesión y progreso</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Índice de capacidades">
+        <h3>Capacidades</h3>
+        <ul>
+          <li><a href="#habilidades-principales">Habilidades principales</a></li>
+          <li><a href="#habilidades-secundarias">Habilidades secundarias</a></li>
+          <li><a href="#complementos">Complementos y soporte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Progressive Disclosure Drawer (Native <dialog>) -->
+  <dialog id="skill-detail-dialog" class="detail-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-surface">
+      <header class="drawer-header">
+        <div>
+          <span class="drawer-code" id="drawer-code">1.1</span>
+          <h2 id="drawer-title">Detalle de capacidad</h2>
+          <p class="muted-text" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" id="close-drawer-btn" class="btn btn-ghost btn-icon" aria-label="Cerrar panel de detalles">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/planner.js" defer></script>
+  <script src="js/builder.js" defer></script>
+  <script src="js/sounds.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Referencia visual de control orientado, pase y regate entre conos">
+  <rect width="400" height="250" rx="10" fill="#f0fdf4"/>
+  <rect x="16" y="16" width="368" height="218" rx="6" fill="#ffffff" stroke="#dce4df" stroke-width="1.5"/>
+  <path d="M68 182 C125 90, 175 180, 235 95 S315 110, 340 72" fill="none" stroke="#146c33" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <circle cx="68" cy="182" r="12" fill="#0d2818"/>
+  <circle cx="68" cy="182" r="5" fill="#ffffff"/>
+  <polygon points="150,126 160,144 140,144" fill="#d97706"/>
+  <polygon points="235,126 245,144 225,144" fill="#d97706"/>
+  <circle cx="340" cy="72" r="9" fill="#15803d" stroke="#bbf7d0" stroke-width="3"/>
+</svg>

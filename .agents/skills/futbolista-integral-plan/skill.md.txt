@@ -1,0 +1,23 @@
+Structure soccer training drills, evaluations, and development plans across technical, tactical, physical, and mental pillars. Use when the user asks for football or soccer training sessions, player skill assessments, drill progressions, match-day preparation, or structured development plans covering ball control, game reading, athletic conditioning, and mental resilience.
+
+Instructions
+futbolista-integral-plan
+Summary
+Design actionable soccer training plans, exercises, and evaluation criteria grounded in four pillars: technical, tactical, physical, and mental performance. Keep every recommendation measurable, game-realistic, and connected to observable on-pitch indicators.
+
+When to Use
+Use this skill when the user requests:
+
+Training drills, session plans, or weekly microcycles for soccer players
+Skill evaluations, progress rubrics, or gap diagnostics across football fundamentals
+Match preparation, positional roles, or game-situation exercises
+Development frameworks integrating ball mastery, tactical awareness, conditioning, and mentality
+Steps
+Map the four pillars: Anchor recommendations in technical (first touch, passing, dribbling/finishing), tactical (scanning, off-ball movement, space/profiles, transitions), physical (specific endurance, acceleration/deceleration, functional strength/power, mobility/injury prevention), and mental (error recovery, focus under pressure, competitiveness, daily habits).
+Tie work to match indicators: Connect every drill or evaluation item to a clear observable behavior in a match and an intentional training constraint (such as time pressure, space limits, or non-dominant foot requirements).
+Structure clear progressions: Move from controlled or low-opposition execution to game-realistic opposition and fatigue, explaining why each progression step builds match transfer.
+Define concrete evaluation criteria: Provide specific, observable checkpoints or scoring metrics so the player or coach can verify progress rather than relying on vague impressions.
+Gotchas
+Avoid generic fitness or isolated cone drills that do not transfer to game decisions under pressure; always attach a tactical or match cue when possible.
+Do not treat the four pillars as disconnected silos; show how fatigue affects technical execution and how scanning shapes first touch.
+Keep drills and criteria focused on one clear objective per block so sessions stay sharp and measurable.

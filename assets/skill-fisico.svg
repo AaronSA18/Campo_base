@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Referencia visual de sprints cortos, cambios de dirección y lectura de juego">
+  <rect width="400" height="250" rx="10" fill="#f3f6f4"/>
+  <rect x="16" y="16" width="368" height="218" rx="6" fill="#ffffff" stroke="#dce4df" stroke-width="1.5"/>
+  <line x1="60" y1="185" x2="180" y2="85" stroke="#146c33" stroke-width="3" stroke-linecap="round"/>
+  <line x1="180" y1="85" x2="265" y2="165" stroke="#146c33" stroke-width="3" stroke-linecap="round"/>
+  <line x1="265" y1="165" x2="340" y2="75" stroke="#15803d" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <circle cx="60" cy="185" r="8" fill="#0d2818"/>
+  <circle cx="180" cy="85" r="8" fill="#146c33"/>
+  <circle cx="265" cy="165" r="8" fill="#146c33"/>
+  <circle cx="340" cy="75" r="10" fill="#4ade80" stroke="#0d2818" stroke-width="2.5"/>
+</svg>
