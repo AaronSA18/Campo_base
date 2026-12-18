@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CampoBase te ayuda a crear sesiones de entrenamiento de fútbol según tu nivel, tiempo y espacio. Elige espacio, minutos y prioridad: la app arma calentamiento, bloques y cierre, y guarda tu progreso local.">
+  <meta name="description" content="CampoBase diseña tu ruta semanal de fútbol según nivel, objetivo, tiempo y espacio: ejercicios con pasos, registro rápido y progreso local.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="CampoBase: Entrenamiento de fútbol estructurado">
-  <meta property="og:description" content="Elige espacio, minutos y prioridad: CampoBase arma una sesión completa con calentamiento, bloques principales y cierre, con fotos y pasos claros.">
+  <meta property="og:description" content="Diseña tu ruta semanal de fútbol con ejercicios reales, registro rápido y progreso local. Sin cuenta y sin descargas.">
 
   <title>CampoBase: Entrenamiento de fútbol estructurado</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("campobase_theme_v1");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 
   <script type="application/ld+json">
@@ -26,7 +39,7 @@
     "inLanguage": "es",
     "applicationCategory": "SportsApplication",
     "operatingSystem": "Web",
-    "description": "Aplicación web para planificar y registrar entrenamientos de fútbol estructurados según nivel, tiempo y espacio disponible.",
+    "description": "Aplicación web para planificar una ruta semanal de entrenamientos de fútbol según nivel, objetivo, tiempo y espacio, con registro rápido de sesiones y progreso local.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -37,6 +50,27 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <div class="pitch-decor" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="70" y="60" width="1060" height="680" rx="8"></rect>
+      <line x1="600" y1="60" x2="600" y2="740"></line>
+      <circle cx="600" cy="400" r="110"></circle>
+      <circle cx="600" cy="400" r="5" fill="currentColor"></circle>
+      <rect x="70" y="220" width="170" height="360"></rect>
+      <rect x="960" y="220" width="170" height="360"></rect>
+      <rect x="70" y="310" width="62" height="180"></rect>
+      <rect x="1068" y="310" width="62" height="180"></rect>
+      <path d="M70 60 A60 60 0 0 1 130 120" transform="translate(0 0)"></path>
+      <path d="M1130 740 A60 60 0 0 1 1070 680"></path>
+      <path d="M170 520 C 340 420, 430 560, 600 460 S 880 300, 1010 250" stroke-dasharray="14 16"></path>
+      <circle cx="170" cy="520" r="9"></circle>
+      <circle cx="600" cy="460" r="9"></circle>
+      <circle cx="1010" cy="250" r="9"></circle>
+      <polygon points="835,560 855,600 815,600" fill="currentColor" stroke="none"></polygon>
+      <polygon points="390,330 410,370 370,370" fill="currentColor" stroke="none"></polygon>
+    </svg>
+  </div>
 
   <!-- Header & Navigation -->
   <header class="site-header">
@@ -56,14 +90,22 @@
       </a>
 
       <div class="header-controls">
-        <div class="level-switcher" role="group" aria-label="Adaptar lenguaje y exigencia al nivel">
-          <button type="button" class="level-btn" data-level-toggle="principiante" aria-pressed="true">
-            Principiante
-          </button>
-          <button type="button" class="level-btn" data-level-toggle="conocedor" aria-pressed="false">
-            Conocedor
-          </button>
-        </div>
+        <button type="button" class="sound-toggle theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
         <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sonidos de la interfaz activados. Pulsa para desactivarlos" title="Desactivar sonidos">
           <svg class="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -164,8 +206,9 @@
           <ol id="session-blocks" class="session-blocks"></ol>
 
           <div class="session-actions">
-            <button type="button" id="save-session-btn" class="btn btn-primary">Guardar sesión</button>
-            <button type="button" id="copy-session-btn" class="btn btn-secondary">Copiar sesión</button>
+            <button type="button" id="save-session-btn" class="btn btn-primary">Guardar</button>
+            <button type="button" id="copy-session-btn" class="btn btn-secondary">Copiar</button>
+            <button type="button" id="finish-session-btn" class="btn btn-secondary">Finalizar entrenamiento</button>
             <button type="button" id="clear-session-btn" class="btn btn-ghost">Vaciar</button>
           </div>
         </article>
@@ -307,6 +350,7 @@
       <div class="diagnostico-grid">
         <form id="diagnostic-form" class="panel form-panel" novalidate>
           <h2>Tu perfil y contexto</h2>
+          <p class="muted-text form-intro">Completa tus datos y pulsa «Generar ruta personalizada» para ver tu plan semanal.</p>
 
           <fieldset class="field-group">
             <legend>Nivel actual</legend>
@@ -410,7 +454,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-block">Guardar ruta personalizada</button>
+            <button type="submit" class="btn btn-primary btn-block">Generar ruta personalizada</button>
           </div>
         </form>
 
@@ -420,9 +464,14 @@
             <div>
               <h2 id="plan-title">Plan personalizado</h2>
             </div>
-            <button type="button" id="copy-plan-btn" class="btn btn-secondary btn-sm">
-              Copiar resumen
-            </button>
+            <div class="plan-header-actions">
+              <button type="button" id="open-route-btn" class="btn btn-primary btn-sm" hidden>
+                Ver ruta semanal
+              </button>
+              <button type="button" id="copy-plan-btn" class="btn btn-secondary btn-sm" hidden>
+                Copiar ruta
+              </button>
+            </div>
           </div>
           <div id="plan-body" class="plan-body">
             <!-- Rendered by JS -->
@@ -480,10 +529,13 @@
     <section id="view-estructura-sesion" class="view-section" data-view="estructura-sesion" hidden aria-labelledby="title-sesion">
       <div class="section-header">
         <div>
-          <h1 id="title-sesion">Estructura de sesión y simulación</h1>
-          <p class="section-desc">Entrena en el mismo orden que exige el partido y registra qué ajustar en tu próxima salida al campo.</p>
+          <h1 id="title-sesion">Sesión y progreso</h1>
+          <p class="section-desc">Entrena con estructura, registra lo que hiciste y observa tu avance semanal. Sin escribir de más.</p>
         </div>
       </div>
+
+      <!-- Panel de progreso semanal -->
+      <section id="progress-dashboard" class="progress-dashboard" aria-label="Resumen de tu semana y capacidades entrenadas"></section>
 
       <ol class="session-blueprint-grid" aria-label="Fases de una sesión de entrenamiento">
         <li class="panel blueprint-step">
@@ -510,28 +562,41 @@
 
       <div class="diagnostico-grid mt-lg">
         <form id="session-log-form" class="panel form-panel" novalidate>
-          <h2>Registrar sesión completada</h2>
+          <h2>Registrar entrenamiento</h2>
+          <p class="muted-text form-intro">Marca lo que trabajaste y guarda en un toque. También puedes registrarlo desde tu ruta semanal o al finalizar una sesión.</p>
+
+          <fieldset class="field-group">
+            <legend>¿Qué entrenaste hoy?</legend>
+            <div class="chip-grid" id="log-categories" role="group" aria-label="Capacidades entrenadas"></div>
+            <p id="log-cat-error" class="field-error" role="alert" hidden>Selecciona al menos una capacidad antes de guardar.</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Duración</legend>
+            <div class="chip-grid" id="log-durations" role="group" aria-label="Minutos entrenados"></div>
+            <div class="custom-minutes" id="log-custom-minutes-wrap" hidden>
+              <label for="log-custom-minutes" class="field-label">Minutos personalizados</label>
+              <input type="number" id="log-custom-minutes" class="text-input" min="1" max="300" step="1" inputmode="numeric" placeholder="Ej.: 40">
+            </div>
+            <p id="log-minutes-error" class="field-error" role="alert" hidden>Indica una duración entre 1 y 300 minutos.</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Intensidad</legend>
+            <div class="chip-grid" id="log-intensities" role="group" aria-label="Intensidad percibida de 1 a 5"></div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>¿Qué quieres mejorar? (opcional)</legend>
+            <div class="chip-grid" id="log-improvements" role="group" aria-label="Aspectos a mejorar"></div>
+          </fieldset>
+
           <div class="field-group">
-            <label for="log-focus" class="field-label">¿Qué trabajaste hoy?</label>
-            <input type="text" id="log-focus" class="text-input" placeholder="Control orientado y pierna inhábil (35 min)" aria-describedby="log-focus-error" required>
-            <p id="log-focus-error" class="field-error" role="alert" hidden>Escribe qué trabajaste en la sesión antes de guardarla.</p>
+            <label for="log-note" class="field-label">Comentario (opcional)</label>
+            <input type="text" id="log-note" class="text-input" placeholder="Ej.: mejoré el control con la pierna débil">
           </div>
-          <div class="inline-fields">
-            <div class="field-group">
-              <label for="log-intensity" class="field-label">Intensidad percibida (1 a 5)</label>
-              <select id="log-intensity" class="select-input">
-                <option value="5">5 - Ritmo de partido</option>
-                <option value="4" selected>4 - Exigente</option>
-                <option value="3">3 - Moderada o técnica</option>
-                <option value="2">2 - Suave o recuperación</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="log-note" class="field-label">Ajuste para la próxima (opcional)</label>
-              <input type="text" id="log-note" class="text-input" placeholder="Levantar la vista antes de recibir">
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary">Guardar sesión</button>
+          <p id="log-summary-preview" class="log-summary-preview" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-block">Guardar entrenamiento</button>
         </form>
 
         <article class="panel">
@@ -545,6 +610,19 @@
           <ul id="session-history-list" class="history-list"></ul>
         </article>
       </div>
+
+      <!-- Mis datos: exportar / importar sin cuenta -->
+      <aside class="panel data-panel mt-lg" aria-labelledby="data-title">
+        <div class="gear-header">
+          <h2 id="data-title">Mis datos</h2>
+          <p class="muted-text">Tus entrenamientos, ruta y preferencias se guardan solo en este dispositivo. Exporta una copia para llevarla a otro navegador o guardarla de respaldo.</p>
+        </div>
+        <div class="data-actions">
+          <button type="button" id="export-data-btn" class="btn btn-secondary btn-sm">Exportar progreso</button>
+          <label class="btn btn-secondary btn-sm file-btn" for="import-data-input">Importar progreso</label>
+          <input type="file" id="import-data-input" accept="application/json,.json" class="visually-hidden">
+        </div>
+      </aside>
 
       <!-- Contextual Gear / Resources (Clean, Non-intrusive) -->
       <aside class="panel gear-section mt-lg" aria-labelledby="gear-title">
@@ -584,6 +662,118 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Ruta semanal personalizada (carga + resultado en el mismo cuadro) -->
+  <dialog id="route-dialog" class="route-dialog" aria-labelledby="route-dialog-title">
+    <div class="route-surface">
+      <header class="route-header">
+        <div>
+          <span class="route-kicker">Tu ruta semanal</span>
+          <h2 id="route-dialog-title">Preparando tu ruta…</h2>
+          <p class="muted-text" id="route-dialog-subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" id="route-close-btn" aria-label="Cerrar ruta personalizada" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="route-body" id="route-body"></div>
+      <footer class="route-footer" id="route-footer" hidden>
+        <button type="button" id="route-back-btn" class="btn btn-secondary">← Regresar</button>
+        <button type="button" id="route-copy-btn" class="btn btn-primary">Copiar ruta</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Registro rápido de entrenamiento (completar día / finalizar sesión) -->
+  <dialog id="log-dialog" class="route-dialog log-dialog" aria-labelledby="log-dialog-title">
+    <div class="route-surface">
+      <header class="route-header">
+        <div>
+          <span class="route-kicker">Registrar entrenamiento</span>
+          <h2 id="log-dialog-title">¿Cómo te fue?</h2>
+          <p class="muted-text" id="log-dialog-summary"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-log aria-label="Cerrar registro">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="route-body">
+        <fieldset class="field-group">
+          <legend>Intensidad percibida</legend>
+          <div class="chip-grid" id="log-dialog-intensity" role="group" aria-label="Intensidad percibida de 1 a 5"></div>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>¿Qué mejorar en la próxima? (opcional)</legend>
+          <div class="chip-grid" id="log-dialog-improvements" role="group" aria-label="Aspectos a mejorar"></div>
+        </fieldset>
+        <div class="field-group">
+          <label for="log-dialog-note" class="field-label">Comentario (opcional)</label>
+          <input type="text" id="log-dialog-note" class="text-input" placeholder="Ej.: levanté la vista antes de recibir">
+        </div>
+      </div>
+      <footer class="route-footer">
+        <button type="button" class="btn btn-secondary" data-close-log>Cancelar</button>
+        <button type="button" id="log-dialog-save" class="btn btn-primary">Guardar entrenamiento</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Editar registro del historial -->
+  <dialog id="edit-dialog" class="route-dialog log-dialog" aria-labelledby="edit-dialog-title">
+    <div class="route-surface">
+      <header class="route-header">
+        <div>
+          <span class="route-kicker">Editar registro</span>
+          <h2 id="edit-dialog-title">Editar entrenamiento</h2>
+          <p class="muted-text" id="edit-dialog-summary"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-edit aria-label="Cerrar edición">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="route-body edit-body">
+        <fieldset class="field-group">
+          <legend>¿Qué entrenaste?</legend>
+          <div class="chip-grid" id="edit-categories" role="group" aria-label="Capacidades entrenadas"></div>
+          <p id="edit-cat-error" class="field-error" role="alert" hidden>Selecciona al menos una capacidad.</p>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>Duración</legend>
+          <div class="chip-grid" id="edit-durations" role="group" aria-label="Minutos entrenados"></div>
+          <div class="custom-minutes" id="edit-custom-minutes-wrap" hidden>
+            <label for="edit-custom-minutes" class="field-label">Minutos personalizados</label>
+            <input type="number" id="edit-custom-minutes" class="text-input" min="1" max="300" step="1" inputmode="numeric" placeholder="Ej.: 40">
+          </div>
+          <p id="edit-minutes-error" class="field-error" role="alert" hidden>Indica una duración entre 1 y 300 minutos.</p>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>Intensidad</legend>
+          <div class="chip-grid" id="edit-intensities" role="group" aria-label="Intensidad percibida de 1 a 5"></div>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>¿Qué quieres mejorar? (opcional)</legend>
+          <div class="chip-grid" id="edit-improvements" role="group" aria-label="Aspectos a mejorar"></div>
+        </fieldset>
+        <div class="field-group">
+          <label for="edit-note" class="field-label">Comentario (opcional)</label>
+          <input type="text" id="edit-note" class="text-input" placeholder="Ej.: mejoré la precisión con la pierna débil">
+        </div>
+      </div>
+      <footer class="route-footer">
+        <button type="button" class="btn btn-secondary" data-close-edit>Cancelar</button>
+        <button type="button" id="edit-dialog-save" class="btn btn-primary">Guardar cambios</button>
+      </footer>
+    </div>
+  </dialog>
+
   <!-- Progressive Disclosure Drawer (Native <dialog>) -->
   <dialog id="skill-detail-dialog" class="detail-drawer" aria-labelledby="drawer-title">
     <div class="drawer-surface">
@@ -608,6 +798,7 @@
   <script src="js/storage.js" defer></script>
   <script src="js/planner.js" defer></script>
   <script src="js/builder.js" defer></script>
+  <script src="js/route.js" defer></script>
   <script src="js/sounds.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>

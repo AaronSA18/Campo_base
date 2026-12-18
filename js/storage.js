@@ -13,7 +13,8 @@
       prioridad: "1.1"
     },
     completedDrills: [],
-    sessions: []
+    sessions: [],
+    profileSaved: false
   };
 
   function loadState() {
@@ -24,7 +25,8 @@
       return {
         profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
         completedDrills: Array.isArray(parsed.completedDrills) ? parsed.completedDrills : [],
-        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+        profileSaved: parsed.profileSaved === true
       };
     } catch (_) {
       return structuredClone(DEFAULT_STATE);
@@ -43,7 +45,8 @@
     const next = {
       profile: state.profile,
       completedDrills: [],
-      sessions: []
+      sessions: [],
+      profileSaved: state.profileSaved === true
     };
     saveState(next);
     return next;

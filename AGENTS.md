@@ -6,7 +6,7 @@ Sitio estático de una sola página (vanilla JS, sin dependencias) para planific
 
 - No hay build, lint, tests ni `package.json`. Verifica abriendo `index.html` en el navegador o sirviendo la carpeta: `python -m http.server 8000` (si no hay Python instalado: `npx --yes serve -l 8000 .`).
 - No introduzcas ES modules, bundlers ni dependencias: cada archivo JS es un IIFE que expone un global en `window`.
-- El orden de `<script defer>` en `index.html` es una dependencia real: `data.js` → `storage.js` → `planner.js` → `builder.js` → `sounds.js` → `app.js`.
+- El orden de `<script defer>` en `index.html` es una dependencia real: `data.js` → `storage.js` → `planner.js` → `builder.js` → `route.js` → `sounds.js` → `app.js`.
 
 ## Arquitectura
 
@@ -14,8 +14,9 @@ Sitio estático de una sola página (vanilla JS, sin dependencias) para planific
 - `js/storage.js` → `window.CampoBaseStorage`: persiste el estado en `localStorage` bajo `campobase_state_v1`. La forma vive en `DEFAULT_STATE`; `loadState` fusiona los defaults del `profile`, así que añadir campos es seguro, pero cambiar la forma existente requiere migrar o subir la clave.
 - `js/planner.js` → `window.CampoBasePlanner`: genera el plan a partir del perfil (`profile.prioridad` indexa `SKILLS_DATA` por `id`).
 - `js/builder.js` → `window.CampoBaseBuilder`: arma la sesión desde `EXERCISES_DATA` con presupuesto de minutos (`composeSession`), ordena por fase y categoría (`orderBlocks`), calcula totales y exporta la sesión como texto.
-- `js/sounds.js` → `window.CampoBaseSounds`: sonidos breves de interfaz con Web Audio (sin archivos de audio); el estado activado/desactivado se guarda en `localStorage` bajo `campobase_sound_v1` y se controla con el botón `#sound-toggle` de la cabecera.
-- `js/app.js` → `window.CampoBaseApp` (sin exportar): enrutado por hash, render y eventos.
+- `js/route.js` → `window.CampoBaseRoute`: genera la ruta semanal día a día con ejercicios reales de `EXERCISES_DATA` según el perfil (`generateRoute`) y la exporta como texto completo (`formatRouteAsText`); se usa en el cuadro flotante de Diagnóstico y en «Copiar ruta».
+- `js/sounds.js` → `window.CampoBaseSounds`: sonidos breves de interfaz con Web Audio (sin archivos de audio); el estado activado/desactivado se guarda en `localStorage` bajo `campobase_sound_v1` y se controla con el botón `#sound-toggle` de la cabecera. El tema claro/oscuro se guarda en `campobase_theme_v1`, se aplica con `data-theme` en `<html>` y se alterna con `#theme-toggle`.
+- `js/app.js` → `window.CampoBaseApp` (sin exportar): enrutado por hash, render y eventos. El registro rápido y el historial viven en `state.sessions[]` (campos `minutes`, `cats`, `improvements`, `intensity`, `type`); los chips se generan desde constantes en `app.js` y se rellenan con `data-*`.
 
 ## Detalles que se rompen fácil
 

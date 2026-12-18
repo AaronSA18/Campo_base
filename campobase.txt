@@ -1,5 +1,11 @@
 
 tareas:
-Crear session, el scroll baja y el filtro que no  lo sigue.
-Quedamos en diagnostico, qu eno muestr ela ruta sin antes de rellenar el perfil
+Crear session, el scroll baja y el filtro que no  lo sigue. HECHO🏁
+
+Quedamos en diagnostico, qu eno muestr ela ruta sin antes de rellenar el perfil quedo
+	-Arreglar el flujo ya que quiero que para guardar progreso necesito 	que tenga session guardada (evaluar lo distintas opciones que hay y 	se pueden manejar), 
+	-arreglar el diseño con degradado lo veo muy 	IA, 
+	-cuando genera la ruta aun aparece el bloque presente en la 	pagina, y quiero que en la ventana flotante que se genero aparezcan las opciones de copiar, registrar(esto sera registrara por medio autenticacion si no no se guarda y ve el progreso), y en la seccion y progrreso ver la rutas generadas (poner limites diarios) y administralos de ese panel cuando genere y ya haya terminado los pasos o generar otro panel
+
+
 
